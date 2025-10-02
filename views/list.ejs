@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>List</title>
+</head>
+<body> 
+    <%- include('navbar') %>
+    <h1>Task List Page</h1>
+    <div class="container">
+        <form action="/multi-delete" method="post">
+            <button type="submit" class="delete-selected-task">Delete Selected Task</button>
+            <div class="task-cards">
+                <% for(let task=0; task<result.length; task++){ %>
+                    <div class="task-card">
+                        <h3><%- result[task].title %></h3>
+                        <p><%- result[task].description %></p>
+                        <input type="checkbox" name="selected_task" class="selectedTask" value="<%= result[task]._id %>">
+                        <a href="/delete/<%- result[task]._id %>" class="delete-btn">Delete</a>
+                        <a href="/update/<%- result[task]._id %>" class="update-btn">Update</a>
+                    </div>
+                <% } %>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
